@@ -1,0 +1,69 @@
+:root {
+  --bg: #0f1115;
+  --card: #181b22;
+  --text: #e8eaee;
+  --muted: #9aa3b2;
+  --accent: #7c5cff;
+  --radius: 14px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Vazirmatn, Tahoma, system-ui, sans-serif;
+  line-height: 1.9;
+}
+a { color: inherit; text-decoration: none; }
+code { background: var(--card); padding: 2px 6px; border-radius: 6px; font-size: .9em; }
+
+.top {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 14px 6vw;
+  background: rgba(15,17,21,.85); backdrop-filter: blur(8px);
+  border-bottom: 1px solid #23262e;
+}
+.logo { font-weight: 800; font-size: 1.2rem; }
+nav { display: flex; gap: 18px; flex-wrap: wrap; }
+nav a { color: var(--muted); }
+nav a:hover { color: var(--text); }
+
+main { max-width: 900px; margin: 0 auto; padding: 0 6vw; }
+.hero { padding: 14vh 0 10vh; }
+.hero h1 { font-size: clamp(2rem, 6vw, 3.4rem); margin: 0 0 12px; line-height: 1.4; }
+.accent { color: var(--accent); }
+.hero p { color: var(--muted); font-size: 1.1rem; max-width: 36em; }
+
+.block { padding: 7vh 0; border-top: 1px solid #23262e; }
+.block h2 { margin-top: 0; }
+
+.btn {
+  display: inline-block; border: 0; cursor: pointer;
+  background: var(--accent); color: #fff;
+  padding: 10px 26px; border-radius: 999px; font: inherit; font-weight: 700;
+}
+.btn:disabled { opacity: .6; cursor: wait; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+figure { margin: 0; }
+figure img, .ph { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: var(--radius); }
+.ph { background: var(--card); display: grid; place-items: center; color: var(--muted); }
+
+.post { background: var(--card); padding: 18px 22px; border-radius: var(--radius); margin-bottom: 14px; }
+.post h3 { margin: 0 0 4px; }
+
+form { display: grid; gap: 14px; max-width: 520px; }
+label { display: grid; gap: 6px; color: var(--muted); }
+input, textarea {
+  font: inherit; color: var(--text);
+  background: var(--card); border: 1px solid #2a2e38; border-radius: 10px; padding: 10px 12px;
+}
+input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: transparent; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+#form-status { min-height: 1.5em; margin: 0; }
+#form-status.ok { color: #4ade80; }
+#form-status.err { color: #f87171; }
+
+footer { text-align: center; color: var(--muted); padding: 40px 0; }
